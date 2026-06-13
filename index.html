@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grand Palace Hotel Booking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f7fc;
+}
+
+header{
+background:#0b2545;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:20px;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:gold;
+}
+
+.dark-btn{
+background:gold;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+margin-left:15px;
+}
+
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.overlay{
+background:rgba(0,0,0,.65);
+padding:60px;
+border-radius:15px;
+text-align:center;
+color:white;
+max-width:850px;
+}
+
+.overlay h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.overlay p{
+font-size:20px;
+line-height:1.8;
+}
+
+.btn{
+background:gold;
+padding:15px 35px;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+font-weight:600;
+margin-top:20px;
+}
+
+.btn:hover{
+background:#ffd700;
+}
+
+section{
+padding:80px 8%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+color:#0b2545;
+margin-bottom:40px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+background:white;
+padding:30px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.stat h2{
+font-size:40px;
+color:#0b2545;
+}
+
+.stat p{
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🏨 Grand Palace Hotel
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#rooms">Rooms</a>
+
+<a href="#booking">Booking</a>
+
+<a href="#wheel">Rewards</a>
+
+<a href="#contact">Contact</a>
+
+<button
+class="dark-btn"
+onclick="toggleDarkMode()">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="overlay">
+
+<h1>
+Luxury Hotel Booking System
+</h1>
+
+<p>
+
+Experience premium hospitality,
+smart booking features,
+exclusive rewards,
+and unforgettable stays.
+
+</p>
+
+<button class="btn">
+Book Now
+</button>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Why Guests Choose Us
+</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>500+</h2>
+<p>Luxury Rooms</p>
+</div>
+
+<div class="stat">
+<h2>50,000+</h2>
+<p>Happy Guests</p>
+</div>
+
+<div class="stat">
+<h2>15+</h2>
+<p>Years Experience</p>
+</div>
+
+<div class="stat">
+<h2>98%</h2>
+<p>Satisfaction Rate</p>
+</div>
+
+</div>
+
+</section>
+<style>
+
+.rooms{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.room-card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.4s;
+}
+
+.room-card:hover{
+transform:translateY(-10px);
+}
+
+.room-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.room-content{
+padding:20px;
+}
+
+.room-content h3{
+color:#0b2545;
+margin-bottom:10px;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#198754;
+margin-top:10px;
+}
+
+.facilities{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.facility{
+background:white;
+padding:25px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.facility h3{
+margin-bottom:10px;
+color:#0b2545;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:12px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.reviews{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.review{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.review h3{
+color:gold;
+margin-bottom:10px;
+}
+
+.darkmode{
+background:#111;
+color:white;
+}
+
+.darkmode .room-card,
+.darkmode .facility,
+.darkmode .review,
+.darkmode .stat{
+background:#222;
+color:white;
+}
+
+</style>
+
+<!-- ROOMS -->
+
+<section id="rooms">
+
+<h2 class="title">
+Luxury Rooms
+</h2>
+
+<div class="rooms">
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80">
+
+<div class="room-content">
+
+<h3>Deluxe Room</h3>
+
+<p>
+Comfortable luxury room with king-size bed,
+free WiFi, breakfast and city view.
+</p>
+
+<div class="price">
+Rs. 16,000 / Night
+</div>
+
+</div>
+
+</div>
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80">
+
+<div class="room-content">
+
+<h3>Executive Suite</h3>
+
+<p>
+Premium suite with mini-bar,
+lounge access and luxury facilities.
+</p>
+
+<div class="price">
+Rs. 33,000 / Night
+</div>
+
+</div>
+
+</div>
+
+<div class="room-card">
+
+<img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80">
+
+<div class="room-content">
+
+<h3>Presidential Suite</h3>
+
+<p>
+VIP accommodation with personal services,
+premium amenities and luxury living.
+</p>
+
+<div class="price">
+Rs. 66,000 / Night
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACILITIES -->
+
+<section>
+
+<h2 class="title">
+Hotel Facilities
+</h2>
+
+<div class="facilities">
+
+<div class="facility">
+<h3>📶 Free WiFi</h3>
+<p>High-speed internet throughout the hotel.</p>
+</div>
+
+<div class="facility">
+<h3>🏊 Swimming Pool</h3>
+<p>Luxury indoor and outdoor swimming pools.</p>
+</div>
+
+<div class="facility">
+<h3>🍽 Fine Dining</h3>
+<p>International cuisines prepared by expert chefs.</p>
+</div>
+
+<div class="facility">
+<h3>💪 Fitness Center</h3>
+<p>Modern gym and wellness facilities.</p>
+</div>
+
+<div class="facility">
+<h3>🚗 Parking</h3>
+<p>Secure parking for all guests.</p>
+</div>
+
+<div class="facility">
+<h3>✈ Airport Pickup</h3>
+<p>24/7 airport transfer service.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<h2 class="title">
+Hotel Gallery
+</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80">
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section>
+
+<h2 class="title">
+Guest Reviews
+</h2>
+
+<div class="reviews">
+
+<div class="review">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+
+Amazing hospitality and luxurious rooms.
+One of the best hotel experiences I've ever had.
+
+</p>
+
+<br>
+
+<b>
+Sarah Johnson
+</b>
+
+</div>
+
+<div class="review">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+
+Beautiful rooms, excellent food
+and professional staff.
+
+</p>
+
+<br>
+
+<b>
+Michael Brown
+</b>
+
+</div>
+
+<div class="review">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+
+Outstanding service.
+I highly recommend Grand Palace Hotel.
+
+</p>
+
+<br>
+
+<b>
+Aliana Tamang
+</b>
+
+</div>
+
+</div>
+
+</section>
+<style>
+
+.booking-container{
+background:white;
+padding:35px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+max-width:1000px;
+margin:auto;
+}
+
+.booking-form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea{
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+.booking-form textarea{
+grid-column:span 2;
+resize:none;
+}
+
+.booking-form button{
+grid-column:span 2;
+padding:15px;
+background:#0b2545;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+}
+
+.booking-form button:hover{
+background:#123a6f;
+}
+
+.price-box{
+margin-top:25px;
+padding:20px;
+background:#eef5ff;
+border-radius:10px;
+text-align:center;
+}
+
+.availability{
+margin-top:20px;
+padding:20px;
+background:#f8f9fa;
+border-radius:10px;
+}
+
+.availability p{
+margin:8px 0;
+font-weight:500;
+}
+
+</style>
+
+<!-- BOOKING SECTION -->
+
+<section id="booking">
+
+<h2 class="title">
+Book Your Stay
+</h2>
+
+<div class="booking-container">
+
+<form id="bookingForm" class="booking-form">
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+required>
+
+<select id="country" required>
+
+<option value="">
+Select Country
+</option>
+
+<option value="nepal">
+Nepal
+</option>
+
+<option value="india">
+India
+</option>
+
+<option value="usa">
+USA
+</option>
+
+<option value="uk">
+United Kingdom
+</option>
+
+<option value="australia">
+Australia
+</option>
+
+</select>
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number"
+required>
+
+<input
+type="number"
+id="age"
+placeholder="Age"
+required>
+
+<select id="roomType">
+
+<option value="16000">
+Deluxe Room
+</option>
+
+<option value="33000">
+Executive Suite
+</option>
+
+<option value="66000">
+Presidential Suite
+</option>
+
+</select>
+
+<input
+type="date"
+id="checkin"
+required>
+
+<input
+type="date"
+id="checkout"
+required>
+
+<input
+type="number"
+id="guests"
+placeholder="Number of Guests"
+required>
+
+<select id="occasion">
+
+<option value="normal">
+Normal Stay
+</option>
+
+<option value="birthday">
+Birthday Celebration
+</option>
+
+<option value="anniversary">
+Anniversary Celebration
+</option>
+
+<option value="honeymoon">
+Honeymoon
+</option>
+
+<option value="graduation">
+Graduation
+</option>
+
+</select>
+
+<input
+type="text"
+id="coupon"
+placeholder="Coupon Code (Optional)">
+
+<textarea
+rows="4"
+placeholder="Special Requests">
+</textarea>
+
+<button type="submit">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+<div class="price-box">
+
+<h3>
+Currency:
+<span id="currencyLabel">
+NPR (Rs.)
+</span>
+</h3>
+
+<br>
+
+<h2>
+Estimated Total:
+<span id="priceDisplay">
+Rs. 16,000
+</span>
+</h2>
+
+</div>
+
+<div class="availability">
+
+<h3>
+Room Availability
+</h3>
+
+<p>
+🏨 Deluxe Rooms:
+<span id="deluxeCount">
+5
+</span>
+</p>
+
+<p>
+🏨 Executive Suites:
+<span id="executiveCount">
+3
+</span>
+</p>
+
+<p>
+🏨 Presidential Suites:
+<span id="presidentialCount">
+1
+</span>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SPECIAL OCCASION FEATURES -->
+
+<section>
+
+<h2 class="title">
+Special Occasion Packages
+</h2>
+
+<div class="rooms">
+
+<div class="room-card">
+
+<div class="room-content">
+
+<h3>
+🎂 Birthday Package
+</h3>
+
+<p>
+
+Birthday decorations,
+cake arrangement,
+balloons and spin wheel reward.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="room-card">
+
+<div class="room-content">
+
+<h3>
+💍 Anniversary Package
+</h3>
+
+<p>
+
+Special room decoration,
+romantic dinner
+and discount rewards.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="room-card">
+
+<div class="room-content">
+
+<h3>
+❤️ Honeymoon Package
+</h3>
+
+<p>
+
+Rose decoration,
+welcome chocolates,
+couple dinner and surprises.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COUPON SECTION -->
+
+<section>
+
+<h2 class="title">
+Special Offers
+</h2>
+
+<div class="booking-container">
+
+<h3>
+Available Coupon Codes
+</h3>
+
+<br>
+
+<p>
+🎁 WELCOME10 = 10% Discount
+</p>
+
+<p>
+🎁 HOTEL20 = 20% Discount
+</p>
+
+<p>
+🎁 VIP30 = 30% Discount
+</p>
+
+<br>
+
+<p>
+
+Apply the coupon during booking
+to reduce the total amount.
+
+</p>
+
+</div>
+
+</section>
+
+<style>
+
+.wheel-section{
+text-align:center;
+}
+
+#wheelGraphic{
+width:260px;
+height:260px;
+margin:30px auto;
+border-radius:50%;
+border:8px solid #333;
+background:
+conic-gradient(
+#ff4d4d 0deg 51deg,
+#ff944d 51deg 102deg,
+#ffd24d 102deg 153deg,
+#66cc66 153deg 204deg,
+#4da6ff 204deg 255deg,
+#9966ff 255deg 306deg,
+#ff66b3 306deg 360deg
+);
+transition:transform 5s ease-out;
+}
+
+.reward-box{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+.loyalty-box{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+text-align:center;
+max-width:700px;
+margin:auto;
+}
+
+.recommend-box{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+max-width:800px;
+margin:auto;
+}
+
+.recommend-box select,
+.recommend-box input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.recommend-box button{
+margin-top:15px;
+padding:12px 25px;
+background:#0b2545;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.gift-box{
+text-align:center;
+font-size:25px;
+}
+
+.weather-box{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+text-align:center;
+max-width:600px;
+margin:auto;
+}
+
+</style>
+
+<!-- SPIN WHEEL -->
+
+<section id="wheel">
+
+<h2 class="title">
+🎡 Celebration Reward Wheel
+</h2>
+
+<div class="wheel-section">
+
+<div id="wheelGraphic"></div>
+
+<button class="btn"
+onclick="spinWheel()">
+
+SPIN NOW
+
+</button>
+
+<div
+id="wheelResult"
+class="reward-box">
+
+No Reward Yet
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOYALTY REWARDS -->
+
+<section>
+
+<h2 class="title">
+⭐ Loyalty Rewards Program
+</h2>
+
+<div class="loyalty-box">
+
+<h2 id="memberLevel">
+
+Standard Member
+
+</h2>
+
+<br>
+
+<p>
+
+3 Bookings → Silver Member 🥈
+
+</p>
+
+<br>
+
+<p>
+
+5 Bookings → Gold Member 🏆
+
+</p>
+
+<br>
+
+<p>
+
+Completed Bookings:
+
+<span id="bookingCount">
+0
+</span>
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ROOM RECOMMENDATION -->
+
+<section>
+
+<h2 class="title">
+🤖 Smart Room Recommendation
+</h2>
+
+<div class="recommend-box">
+
+<select id="guestCount">
+
+<option value="1">
+1 Guest
+</option>
+
+<option value="2">
+2 Guests
+</option>
+
+<option value="4">
+4 Guests
+</option>
+
+<option value="6">
+6 Guests
+</option>
+
+</select>
+
+<input
+type="number"
+id="budget"
+placeholder="Enter Budget">
+
+<button
+onclick="recommendRoom()">
+
+Recommend Room
+
+</button>
+
+<br><br>
+
+<h3 id="recommendation">
+
+Your recommendation will appear here
+
+</h3>
+
+</div>
+
+</section>
+
+<!-- TRAVEL PURPOSE -->
+
+<section>
+
+<h2 class="title">
+✨ Travel Purpose Assistant
+</h2>
+
+<div class="recommend-box">
+
+<select id="travelMood">
+
+<option>
+Business Trip
+</option>
+
+<option>
+Family Vacation
+</option>
+
+<option>
+Birthday Celebration
+</option>
+
+<option>
+Honeymoon
+</option>
+
+<option>
+Adventure Travel
+</option>
+
+</select>
+
+<button
+onclick="showMoodSuggestion()">
+
+Get Suggestions
+
+</button>
+
+<br><br>
+
+<h3 id="moodResult">
+
+Suggestions will appear here
+
+</h3>
+
+</div>
+
+</section>
+
+<!-- SURPRISE GIFT -->
+
+<section>
+
+<h2 class="title">
+🎁 Surprise Gift Box
+</h2>
+
+<div class="gift-box">
+
+<button
+class="btn"
+onclick="openGift()">
+
+OPEN GIFT
+
+</button>
+
+<br><br>
+
+<h2 id="giftResult">
+
+No Gift Opened
+
+</h2>
+
+</div>
+
+</section>
+
+<!-- BOOKING HISTORY -->
+
+<section>
+
+<h2 class="title">
+📚 Booking History
+</h2>
+
+<div class="loyalty-box">
+
+<div id="bookingHistory">
+
+No Bookings Yet
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WEATHER -->
+
+<section>
+
+<h2 class="title">
+☀ Kathmandu Weather
+</h2>
+
+<div class="weather-box">
+
+<h2>
+24°C
+</h2>
+
+<br>
+
+<p>
+Sunny Weather
+</p>
+
+<br>
+
+<p>
+Perfect For Travel
+</p>
+
+</div>
+
+</section>
+
+<!-- LOGIN SECTION -->
+
+<section id="login">
+
+<h2 class="title">
+🔐 Login
+</h2>
+
+<div class="booking-container">
+
+<form class="booking-form">
+
+<input
+type="email"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+placeholder="Password"
+required>
+
+<button type="button">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- REGISTER SECTION -->
+
+<section id="register">
+
+<h2 class="title">
+👤 Create Account
+</h2>
+
+<div class="booking-container">
+
+<form class="booking-form">
+
+<input
+type="text"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+placeholder="Password"
+required>
+
+<input
+type="password"
+placeholder="Confirm Password"
+required>
+
+<button type="button">
+
+Register
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="title">
+📞 Contact Us
+</h2>
+
+<div class="booking-container">
+
+<form class="booking-form">
+
+<input
+type="text"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+placeholder="Your Email"
+required>
+
+<input
+type="text"
+placeholder="Subject"
+required>
+
+<input
+type="tel"
+placeholder="Phone Number"
+required>
+
+<textarea
+rows="5"
+placeholder="Write Your Message Here">
+</textarea>
+
+<button type="button">
+
+Send Message
+
+</button>
+
+</form>
+
+<br>
+
+<h3>
+📍 Kathmandu, Nepal
+</h3>
+
+<br>
+
+<h3>
+📞 +977-9800000000
+</h3>
+
+<br>
+
+<h3>
+📧 info@grandpalacehotel.com
+</h3>
+
+</div>
+
+</section>
+
+<!-- GOOGLE MAP -->
+
+<section>
+
+<h2 class="title">
+📍 Hotel Location
+</h2>
+
+<div class="booking-container">
+
+<iframe
+src="https://maps.google.com/maps?q=Kathmandu&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="450"
+style="border:0;border-radius:12px;"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</section>
+
+<!-- BOOKING RECEIPT POPUP -->
+
+<div
+id="receiptPopup"
+style="
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+z-index:9999;
+">
+
+<div
+style="
+background:white;
+width:450px;
+max-width:90%;
+margin:80px auto;
+padding:30px;
+border-radius:15px;
+text-align:center;
+">
+
+<h2>
+🏨 Booking Receipt
+</h2>
+
+<hr>
+
+<br>
+
+<p id="receiptName"></p>
+
+<p id="receiptEmail"></p>
+
+<p id="receiptCountry"></p>
+
+<p id="receiptRoom"></p>
+
+<p id="receiptNights"></p>
+
+<p id="receiptTotal"></p>
+
+<br>
+
+<button
+onclick="window.print()"
+class="btn">
+
+📄 Download PDF
+
+</button>
+
+<br><br>
+
+<button
+onclick="closeReceipt()"
+class="btn">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer
+style="
+background:#0b2545;
+color:white;
+padding:50px;
+text-align:center;
+margin-top:50px;
+">
+
+<h2>
+
+🏨 Grand Palace Hotel
+
+</h2>
+
+<br>
+
+<p>
+
+Luxury • Comfort • Hospitality
+
+</p>
+
+<br>
+
+<p>
+
+Kathmandu, Nepal
+
+</p>
+
+<br>
+
+<p>
+
+Phone: +977-9800000000
+
+</p>
+
+<br>
+
+<p>
+
+Email: info@grandpalacehotel.com
+
+</p>
+
+<br>
+
+<p>
+
+© 2026 Grand Palace Hotel.
+All Rights Reserved.
+
+</p>
+
+</footer>
+<script>
+
+/* ==========================
+DARK MODE
+========================== */
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("darkmode");
+
+}
+
+
+/* ==========================
+AUTO CAPITALIZE NAME
+========================== */
+
+let fullNameField =
+document.getElementById("fullname");
+
+if(fullNameField){
+
+fullNameField.addEventListener("input",function(){
+
+this.value =
+this.value.replace(
+/\b\w/g,
+c => c.toUpperCase()
+);
+
+});
+
+}
+
+
+/* ==========================
+PRICE CALCULATOR
+========================== */
+
+let discount = 0;
+
+function calculatePrice(){
+
+let room =
+parseInt(
+document.getElementById("roomType").value
+) || 16000;
+
+let total = room;
+
+if(discount > 0){
+
+total =
+total - (total * discount / 100);
+
+}
+
+document.getElementById(
+"priceDisplay"
+).innerHTML =
+"Rs. " + total.toLocaleString();
+
+}
+
+document.getElementById(
+"roomType"
+).addEventListener(
+"change",
+calculatePrice
+);
+
+
+/* ==========================
+COUPON SYSTEM
+========================== */
+
+document.getElementById(
+"coupon"
+).addEventListener(
+"input",
+function(){
+
+let code =
+this.value.toUpperCase();
+
+if(code=="WELCOME10"){
+
+discount=10;
+
+}
+
+else if(code=="HOTEL20"){
+
+discount=20;
+
+}
+
+else if(code=="VIP30"){
+
+discount=30;
+
+}
+
+else{
+
+discount=0;
+
+}
+
+calculatePrice();
+
+}
+);
+
+
+/* ==========================
+PHONE VALIDATION
+========================== */
+
+function validPhone(country,phone){
+
+if(country=="nepal"){
+
+return /^\d{10}$/.test(phone);
+
+}
+
+if(country=="india"){
+
+return /^\d{10}$/.test(phone);
+
+}
+
+if(country=="usa"){
+
+return /^\d{10}$/.test(phone);
+
+}
+
+if(country=="uk"){
+
+return /^\d{11}$/.test(phone);
+
+}
+
+if(country=="australia"){
+
+return /^\d{9}$/.test(phone);
+
+}
+
+return false;
+
+}
+
+
+/* ==========================
+EMAIL VALIDATION
+========================== */
+
+function validEmail(email){
+
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+.test(email);
+
+}
+
+
+/* ==========================
+SPIN WHEEL
+========================== */
+
+function spinWheel(){
+
+if(localStorage.getItem("wheelUsed")){
+
+alert(
+"You have already used your spin."
+);
+
+return;
+
+}
+
+let rewards=[
+
+"5% Discount",
+"10% Discount",
+"15% Discount",
+"20% Discount",
+"Free Breakfast",
+"Free Spa Session",
+"Free Airport Pickup"
+
+];
+
+let degree =
+3600 +
+Math.floor(Math.random()*360);
+
+document.getElementById(
+"wheelGraphic"
+).style.transform =
+"rotate("+degree+"deg)";
+
+let reward =
+rewards[
+Math.floor(
+Math.random()*rewards.length
+)
+];
+
+setTimeout(function(){
+
+document.getElementById(
+"wheelResult"
+).innerHTML =
+reward;
+
+},5000);
+
+localStorage.setItem(
+"wheelUsed",
+reward
+);
+
+}
+
+
+/* ==========================
+SURPRISE GIFT
+========================== */
+
+function openGift(){
+
+let gifts=[
+
+"🍰 Free Dessert",
+"☕ Welcome Drink",
+"🎁 Room Upgrade",
+"🍫 Chocolate Basket",
+"🕐 Late Checkout"
+
+];
+
+let gift =
+gifts[
+Math.floor(
+Math.random()*gifts.length
+)
+];
+
+document.getElementById(
+"giftResult"
+).innerHTML =
+gift;
+
+}
+
+
+/* ==========================
+SMART ROOM RECOMMENDATION
+========================== */
+
+function recommendRoom(){
+
+let budget =
+parseInt(
+document.getElementById(
+"budget"
+).value
+) || 0;
+
+let result = "";
+
+if(budget < 25000){
+
+result =
+"Recommended: Deluxe Room";
+
+}
+
+else if(budget < 50000){
+
+result =
+"Recommended: Executive Suite";
+
+}
+
+else{
+
+result =
+"Recommended: Presidential Suite";
+
+}
+
+document.getElementById(
+"recommendation"
+).innerHTML =
+result;
+
+}
+
+
+/* ==========================
+TRAVEL PURPOSE
+========================== */
+
+function showMoodSuggestion(){
+
+let mood =
+document.getElementById(
+"travelMood"
+).value;
+
+let text = "";
+
+if(mood=="Business Trip"){
+
+text =
+"Executive Suite + Airport Pickup";
+
+}
+
+else if(mood=="Family Vacation"){
+
+text =
+"Deluxe Room + Swimming Pool";
+
+}
+
+else if(mood=="Birthday Celebration"){
+
+text =
+"Birthday Package + Spin Reward";
+
+}
+
+else if(mood=="Honeymoon"){
+
+text =
+"Presidential Suite + Romantic Decoration";
+
+}
+
+else{
+
+text =
+"Adventure Package + Deluxe Room";
+
+}
+
+document.getElementById(
+"moodResult"
+).innerHTML =
+text;
+
+}
+
+
+/* ==========================
+RECEIPT POPUP
+========================== */
+
+function closeReceipt(){
+
+document.getElementById(
+"receiptPopup"
+).style.display =
+"none";
+
+}
+
+
+/* ==========================
+BOOKING FORM
+========================== */
+
+document.getElementById(
+"bookingForm"
+).addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+let name =
+document.getElementById(
+"fullname"
+).value;
+
+let email =
+document.getElementById(
+"email"
+).value;
+
+let age =
+parseInt(
+document.getElementById(
+"age"
+).value
+);
+
+let country =
+document.getElementById(
+"country"
+).value;
+
+let phone =
+document.getElementById(
+"phone"
+).value;
+
+
+/* NAME VALIDATION */
+
+if(!/^[A-Za-z ]+$/.test(name)){
+
+alert(
+"Name can contain only letters."
+);
+
+return;
+
+}
+
+
+/* EMAIL VALIDATION */
+
+if(!validEmail(email)){
+
+alert(
+"Invalid email address."
+);
+
+return;
+
+}
+
+
+/* AGE VALIDATION */
+
+if(age < 18){
+
+alert(
+"Only guests 18+ can book."
+);
+
+return;
+
+}
+
+
+/* PHONE VALIDATION */
+
+if(
+!validPhone(
+country,
+phone
+)
+){
+
+alert(
+"Invalid phone number."
+);
+
+return;
+
+}
+
+
+/* ROOM COUNTS */
+
+let roomIndex =
+document.getElementById(
+"roomType"
+).selectedIndex;
+
+if(roomIndex==0){
+
+let d =
+document.getElementById(
+"deluxeCount"
+);
+
+d.innerHTML =
+Math.max(
+0,
+parseInt(d.innerHTML)-1
+);
+
+}
+
+if(roomIndex==1){
+
+let ex =
+document.getElementById(
+"executiveCount"
+);
+
+ex.innerHTML =
+Math.max(
+0,
+parseInt(ex.innerHTML)-1
+);
+
+}
+
+if(roomIndex==2){
+
+let p =
+document.getElementById(
+"presidentialCount"
+);
+
+p.innerHTML =
+Math.max(
+0,
+parseInt(p.innerHTML)-1
+);
+
+}
+
+
+/* LOYALTY SYSTEM */
+
+let count =
+parseInt(
+localStorage.getItem(
+"bookingCount"
+)
+) || 0;
+
+count++;
+
+localStorage.setItem(
+"bookingCount",
+count
+);
+
+document.getElementById(
+"bookingCount"
+).innerHTML =
+count;
+
+if(count>=5){
+
+document.getElementById(
+"memberLevel"
+).innerHTML =
+"🏆 Gold Member";
+
+}
+else if(count>=3){
+
+document.getElementById(
+"memberLevel"
+).innerHTML =
+"🥈 Silver Member";
+
+}
+
+
+/* BOOKING HISTORY */
+
+let history =
+localStorage.getItem(
+"history"
+) || "";
+
+history +=
+"<p>✔ "+name+
+" booked a room.</p>";
+
+localStorage.setItem(
+"history",
+history);
+
+document.getElementById(
+"bookingHistory"
+).innerHTML =
+history;
+
+
+/* RECEIPT */
+
+document.getElementById(
+"receiptName"
+).innerHTML =
+"👤 Name: " + name;
+
+document.getElementById(
+"receiptEmail"
+).innerHTML =
+"📧 Email: " + email;
+
+document.getElementById(
+"receiptCountry"
+).innerHTML =
+"🌍 Country: " + country;
+
+document.getElementById(
+"receiptRoom"
+).innerHTML =
+"🏨 Room: " +
+document.getElementById(
+"roomType"
+).options[
+document.getElementById(
+"roomType"
+).selectedIndex
+].text;
+
+document.getElementById(
+"receiptNights"
+).innerHTML =
+"📅 Booking Confirmed";
+
+document.getElementById(
+"receiptTotal"
+).innerHTML =
+"💰 Total: " +
+document.getElementById(
+"priceDisplay"
+).innerText;
+
+document.getElementById(
+"receiptPopup"
+).style.display =
+"block";
+
+}
+);
+
+
+/* ==========================
+LOAD SAVED DATA
+========================== */
+
+window.onload = function(){
+
+calculatePrice();
+
+let count =
+parseInt(
+localStorage.getItem(
+"bookingCount"
+)
+) || 0;
+
+document.getElementById(
+"bookingCount"
+).innerHTML =
+count;
+
+if(count>=5){
+
+document.getElementById(
+"memberLevel"
+).innerHTML =
+"🏆 Gold Member";
+
+}
+else if(count>=3){
+
+document.getElementById(
+"memberLevel"
+).innerHTML =
+"🥈 Silver Member";
+
+}
+
+let history =
+localStorage.getItem(
+"history"
+);
+
+if(history){
+
+document.getElementById(
+"bookingHistory"
+).innerHTML =
+history;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
